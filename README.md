@@ -1,0 +1,1 @@
+# school-ai-gpt-guide
