@@ -1,0 +1,1842 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="handbook">
+  <title>AI GPT 學校共用版｜全校教師教學與行政操作手冊</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Public+Sans:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Handbook style tokens */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      --font-headline: 'Noto Sans TC', 'Public Sans', sans-serif;
+      --font-body: 'Noto Sans TC', 'Public Sans', sans-serif;
+      --font-label: 'Noto Sans TC', 'Public Sans', sans-serif;
+
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --inset-rule-primary: 5px solid var(--primary);
+      --inset-rule-error: 5px solid var(--error);
+      --button-ground: 0 2px 0 #091526;
+      --button-ground-secondary: 0 2px 0 #858686;
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* 3. Shared design foundation tokens */
+      --positive: #00703c;
+      --positive-container: #e3f2eb;
+      --warning: #c75a0a;
+      --focus: var(--primary);
+
+      /* Narrative type scale */
+      --display-size: clamp(2rem, 1.4rem + 2.4vw, 3.125rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+      --subhead-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: 0.8125rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus states (Handbook yellow focus) */
+    a {
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+    a:hover { text-decoration-thickness: 3px; }
+    a:visited { color: var(--secondary); }
+    a:focus-visible {
+      outline: none;
+      background: var(--focus-yellow);
+      color: var(--on-surface);
+      text-decoration: none;
+      box-shadow: var(--focus-underline);
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Top Index Bar */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+
+    /* Tags & Badges */
+    .status-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .status-tag--positive {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .status-tag--neutral {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 900;
+      font-size: 1rem;
+      font-variant-numeric: tabular-nums;
+      border-radius: var(--rounded);
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 900;
+      line-height: 1.2;
+      margin-top: var(--space-md);
+    }
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .lede {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      color: var(--on-surface-variant);
+      max-width: 66ch;
+      margin-top: var(--space-md);
+      line-height: 1.65;
+    }
+    .muted {
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+    .mono-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--surface-container-low);
+      padding: 2px 6px;
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+    }
+
+    /* Inset Callouts */
+    .inset {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .inset--primary {
+      border-left: var(--inset-rule-primary);
+    }
+    .inset--plain {
+      border-left: var(--inset-rule);
+      background: var(--background);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    /* Credentials Blanked Box */
+    .credential-panel {
+      border-left: var(--inset-rule-primary);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .credential-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .credential-field {
+      background: var(--background);
+      border: 2px solid var(--outline);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .credential-label {
+      display: block;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .credential-value {
+      display: block;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1rem;
+    }
+
+    /* Key Figures Row */
+    .figure-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .figure-item {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .figure-value {
+      font-size: var(--headline-size);
+      font-weight: 900;
+      color: var(--on-surface);
+      line-height: 1.15;
+      margin: var(--space-xs) 0;
+      font-variant-numeric: tabular-nums;
+      display: block;
+    }
+    .figure-desc {
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Quick Jump Contents */
+    .toc-nav {
+      border-top: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-md) 0;
+    }
+    .toc-title {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+    }
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+    }
+    .toc-list a {
+      font-weight: 700;
+      font-size: 0.9375rem;
+    }
+
+    /* Section Structure */
+    .handbook-section {
+      padding-top: var(--space-xl);
+      border-top: 2px solid var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .section-head-text {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .section-kicker {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+
+    /* Buttons (Handbook grounded ledge) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      line-height: 1.2;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 0;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn--primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--button-ground);
+    }
+    .btn--primary:hover { background: var(--on-primary-container); }
+    .btn--primary:active { transform: translateY(2px); box-shadow: none; }
+
+    .btn--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+    }
+    .btn--secondary:hover { background: var(--surface-container); }
+    .btn--secondary:active { transform: translateY(2px); box-shadow: none; }
+
+    .btn--active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--button-ground);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: flex-end;
+    }
+
+    /* Tables (Handbook: no vertical lines, grey hairline between rows, bold header) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table.hb-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    table.hb-table thead th {
+      font-weight: 700;
+      color: var(--on-surface);
+      border-bottom: 2px solid var(--on-surface);
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      vertical-align: bottom;
+    }
+    table.hb-table tbody td {
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      vertical-align: top;
+    }
+    table.hb-table tbody tr:last-child td {
+      border-bottom: 1px solid var(--on-surface);
+    }
+    .num-cell {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Two-column asymmetric grid (2/3 + 1/3 or 1/2 + 1/2) */
+    .split-2-1 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-1-1 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Privacy Mode Selector */
+    .choice-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .choice-btn {
+      text-align: left;
+      justify-content: flex-start;
+      width: 100%;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      padding: var(--space-md);
+      border: 2px solid var(--outline-variant);
+      box-shadow: none;
+    }
+    .choice-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--on-surface);
+    }
+    .choice-btn[aria-pressed="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+      border-left-width: 6px;
+    }
+
+    /* Scenario & Prompt Finder */
+    .finder-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .scenario-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 2px solid var(--on-surface);
+    }
+    .scenario-item {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      width: 100%;
+      text-align: left;
+      background: var(--background);
+      color: var(--on-surface);
+      border: 0;
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-md) var(--space-sm);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .scenario-item:hover {
+      background: var(--surface-container-low);
+    }
+    .scenario-item[aria-selected="true"] {
+      background: var(--primary-container);
+      border-left: 5px solid var(--primary);
+      padding-left: var(--space-md);
+    }
+    .scenario-item-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+    .scenario-item-meta {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .prompt-detail-panel {
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule-primary);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .prompt-box {
+      width: 100%;
+      background: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.9375rem;
+      line-height: 1.65;
+      color: var(--on-surface);
+      resize: vertical;
+    }
+    .icon-sm {
+      width: 1.125rem;
+      height: 1.125rem;
+      flex-shrink: 0;
+    }
+    .feedback-inline {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--positive);
+      min-height: 1.2em;
+    }
+
+    /* Summary Key-Value Rows */
+    .kv-list {
+      border-top: 1px solid var(--outline-variant);
+    }
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      font-size: 0.9375rem;
+    }
+    .kv-key {
+      font-weight: 700;
+      color: var(--on-surface);
+      flex-shrink: 0;
+    }
+    .kv-val {
+      color: var(--on-surface);
+      text-align: right;
+    }
+
+    /* Agent Workflow Schematic & Switcher */
+    .workflow-diagram {
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule);
+      padding: var(--space-lg);
+    }
+    .workflow-svg-wrap {
+      width: 100%;
+      min-height: 170px;
+      margin-top: var(--space-sm);
+    }
+    .agent-tab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .agent-panel {
+      border: 2px solid var(--outline);
+      background: var(--background);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .agent-stage-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Visual Cards Grid (Container Query enabled) */
+    .card-wrapper { container-type: inline-size; }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    @container (max-width: 680px) {
+      .feature-grid { grid-template-columns: 1fr; }
+    }
+    .feature-block {
+      border-top: 4px solid var(--primary);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Checklist */
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: var(--surface-container);
+      border: 1px solid var(--on-surface);
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .checklist-ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      border-top: 2px solid var(--on-surface);
+    }
+    .checklist-li {
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-md) 0;
+    }
+    .check-label {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      cursor: pointer;
+    }
+    .check-input {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .check-title {
+      font-weight: 700;
+      display: block;
+    }
+    .check-desc {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-top: var(--space-xs);
+    }
+    .check-input:checked + .check-text .check-title {
+      color: var(--positive);
+    }
+
+    /* Collapsible details (Handbook inline progressive disclosure) */
+    details.hb-details {
+      border-left: var(--inset-rule);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+    }
+    details.hb-details summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--tertiary);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    details.hb-details[open] summary {
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Footer */
+    .handbook-footer {
+      border-top: 4px solid var(--primary);
+      padding: var(--space-lg) 0 var(--space-xl);
+      margin-top: var(--space-lg);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 820px) {
+      .figure-grid,
+      .split-2-1,
+      .split-1-1,
+      .finder-layout,
+      .agent-panel,
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+      .kv-row {
+        flex-direction: column;
+        gap: var(--space-xs);
+      }
+      .kv-val { text-align: left; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .credential-panel,
+      .prompt-detail-panel,
+      .agent-panel,
+      .feature-block {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- Top Index Bar -->
+    <header class="index-header">
+      <span>全校教師數位教學參考手冊 · AI GPT 學校共用版</span>
+      <span>教務與行政導入實務指南</span>
+    </header>
+
+    <!-- Opening Title & Credentials Notice -->
+    <section aria-labelledby="doc-title">
+      <span class="status-tag">全校教職員適用</span>
+      <h1 id="doc-title">AI GPT 學校共用版：教學備課與行政輔助操作手冊</h1>
+      <p class="lede">
+        本平台整合 OpenAI GPT、Google Gemini 與 Anthropic Claude 多廠付費模型，並內建雲端 Agent 工作區、AI 繪圖修圖與 Gamma 簡報美化功能。透過校內共用授權架構，協助老師在保有個人對話隱私的前提下，快速完成出題、寫作評語、檔案轉檔與行政公文。
+      </p>
+
+      <!-- Credentials Redacted Callout (Explicit User Requirement) -->
+      <div class="credential-panel" role="region" aria-labelledby="cred-heading">
+        <h2 id="cred-heading" style="font-size: var(--subhead-size);">校內登入網址與帳號密碼取得方式</h2>
+        <p class="muted" style="margin-top: var(--space-xs);">
+          為維護全校共用額度與資訊安全，本手冊不公開顯示具體登入網址、帳號或密碼憑證。
+        </p>
+
+        <div class="credential-grid">
+          <div class="credential-field">
+            <span class="credential-label">平台登入網址</span>
+            <span class="credential-value">請洽資訊協作教師取得</span>
+          </div>
+          <div class="credential-field">
+            <span class="credential-label">學校共用帳號</span>
+            <span class="credential-value">請洽資訊協作教師取得</span>
+          </div>
+          <div class="credential-field">
+            <span class="credential-label">學校共用密碼</span>
+            <span class="credential-value">請洽資訊協作教師取得</span>
+          </div>
+        </div>
+
+        <p style="font-size: 0.9375rem;">
+          <strong>共用帳號保管原則：</strong>本帳號僅限本校授權教職員使用，請妥善保管帳號與密碼，切勿轉發至校外群組或公開網頁，以免帳號外流消耗全校共用額度。
+        </p>
+      </div>
+
+      <!-- Key Figures -->
+      <div class="figure-grid" aria-label="平台核心規格一覽">
+        <div class="figure-item">
+          <span class="figure-label">自由切換對話引擎</span>
+          <span class="figure-value">6 大模型</span>
+          <p class="figure-desc">涵蓋 GPT-6.1、Gemini 3.8／4 與 Claude 5.5，可依速度、文采或數理需求隨時切換。</p>
+        </div>
+        <div class="figure-item">
+          <span class="figure-label">多人共用隱私機制</span>
+          <span class="figure-value">3 層防護</span>
+          <p class="figure-desc">支援私人模式綁定個人 Google 帳號、臨時隱藏對話，以及個人／學科專屬資料夾。</p>
+        </div>
+        <div class="figure-item">
+          <span class="figure-label">新手建議起步影片</span>
+          <span class="figure-value">前 5 部</span>
+          <p class="figure-desc">完整訓練課程共 13 部，初次使用建議先觀看前 5 部核心功能教學即可上手。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Table of Contents -->
+    <nav class="toc-nav" aria-label="手冊章節導覽">
+      <div class="toc-title">快速前往章節</div>
+      <ul class="toc-list">
+        <li><a href="#sec-privacy">01 隱私保護與資料夾管理</a></li>
+        <li><a href="#sec-models">02 六大 AI 模型選用指南</a></li>
+        <li><a href="#sec-scenarios">03 教學與行政提示詞產生器</a></li>
+        <li><a href="#sec-agent">04 雲端 Agent 工作區自動化</a></li>
+        <li><a href="#sec-creative">05 語音聊聊、心智圖與 AI 繪圖</a></li>
+        <li><a href="#sec-videos">06 教學影片索引與上手檢核表</a></li>
+      </ul>
+    </nav>
+
+    <!-- SECTION 1: Privacy & Folders -->
+    <section id="sec-privacy" class="handbook-section">
+      <div class="section-head">
+        <span class="step-badge">1</span>
+        <div class="section-head-text">
+          <span class="section-kicker">多人共用關鍵實務</span>
+          <h2>共用同一組帳號時，如何確保我的對話與教材不外洩？</h2>
+        </div>
+      </div>
+
+      <p>
+        學校共用版採多師共用雲端帳號架構，但平台內建三種隔離與收納方式。老師只要在開始提問前選對模式，就能避免教學草稿、學生評語或個人研究記錄與其他同仁混雜。
+      </p>
+
+      <div class="split-2-1">
+        <div>
+          <div class="table-wrap">
+            <table class="hb-table">
+              <thead>
+                <tr>
+                  <th>保護與管理模式</th>
+                  <th>運作方式與權限</th>
+                  <th>是否保留紀錄</th>
+                  <th>最適合的教師情境</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>私人模式（隱私模式）</strong></td>
+                  <td>需登入個人 Google 帳號綁定，僅該 Google 帳號本人可存取對話。</td>
+                  <td>保留；換電腦登入同一 Google 帳號也能載入。</td>
+                  <td>需要長期保存個人對話，且不希望同帳號其他老師看到內容。</td>
+                </tr>
+                <tr>
+                  <td><strong>臨時隱藏對話</strong></td>
+                  <td>每次開啟對話前自行啟用；對話不會出現在左側清單。</td>
+                  <td>不保留；關閉瀏覽器分頁後紀錄即清除。</td>
+                  <td>單次性翻譯、臨時查詢或處理學生個案、親師敏感溝通。</td>
+                </tr>
+                <tr>
+                  <td><strong>專屬對話資料夾</strong></td>
+                  <td>點選左側「對話」選單的「+」建立（如「林老師」、「英文科」），將對話拖入歸檔。</td>
+                  <td>保留；可釘選、搜尋、加標籤、分享或複製。</td>
+                  <td>依年級與科目整理常用教案，或學科社群共同累積題庫。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="inset" style="margin-top: var(--space-lg);">
+            <h3>進階技巧：幫學科資料夾設定「系統提示詞」與參考教材</h3>
+            <p style="margin-top: var(--space-xs);">
+              在專屬資料夾中可預先設定<strong>「系統提示詞」</strong>（指定 AI 的初始角色、回覆語氣與表格輸出格式），並直接上傳課程綱要或教材 PDF／Word 檔。之後在該資料夾內新增的每一次對話，AI 都會自動依您設定的角色規範與教材內容來作答，免去重複貼上指令的麻煩。
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Privacy Mode Helper -->
+        <aside class="inset inset--primary" aria-labelledby="privacy-helper-title">
+          <h3 id="privacy-helper-title">情境判斷：我現在該開哪一種模式？</h3>
+          <p class="muted" style="margin-top: var(--space-xs); margin-bottom: var(--space-md);">
+            點選下列其中一項目前工作需求，立即查看建議設定：
+          </p>
+          <div class="choice-stack" role="group" aria-label="隱私模式情境選擇">
+            <button type="button" class="btn choice-btn" id="priv-btn-0" aria-pressed="true" onclick="selectPrivacyCase(0)">
+              我要處理班級輔導紀錄或家長回覆，用完不留痕跡
+            </button>
+            <button type="button" class="btn choice-btn" id="priv-btn-1" aria-pressed="false" onclick="selectPrivacyCase(1)">
+              我想在辦公室和家裡接續修改同一份個人教案
+            </button>
+            <button type="button" class="btn choice-btn" id="priv-btn-2" aria-pressed="false" onclick="selectPrivacyCase(2)">
+              我想和同科老師共同累積段考素養題庫與教材
+            </button>
+          </div>
+          <div id="privacy-advice" style="margin-top: var(--space-md); padding-top: var(--space-md); border-top: 1px solid var(--outline-variant);">
+            <strong style="display: block; color: var(--primary);">建議使用：臨時隱藏對話</strong>
+            <p style="margin-top: var(--space-xs); font-size: 0.9375rem;">
+              發問前先開啟「臨時隱藏對話」。該次紀錄不會出現在左側對話清單，關閉瀏覽器就會自動清除，同帳號其他老師完全看不到。
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Multi-Model Guide -->
+    <section id="sec-models" class="handbook-section">
+      <div class="section-head">
+        <span class="step-badge">2</span>
+        <div class="section-head-text">
+          <span class="section-kicker">左上角下拉選單</span>
+          <h2>六大 AI 對話模型怎麼選？依任務切換，速度與深度不妥協</h2>
+        </div>
+      </div>
+
+      <p>
+        系統整合 OpenAI、Google 與 Anthropic 的付費主力模型。您不需要理解複雜的參數，只需從畫面左上角下拉選單依「追求速度」、「文字溫度」或「數理程式深度」切換即可。
+      </p>
+
+      <div class="btn-row" role="group" aria-label="篩選模型強項">
+        <button type="button" class="btn btn--active" id="mod-filter-all" onclick="filterModels('all')">全部模型 (6)</button>
+        <button type="button" class="btn btn--secondary" id="mod-filter-fast" onclick="filterModels('fast')">日常快速反應</button>
+        <button type="button" class="btn btn--secondary" id="mod-filter-writing" onclick="filterModels('writing')">寫作與親師文采</button>
+        <button type="button" class="btn btn--secondary" id="mod-filter-logic" onclick="filterModels('logic')">數理、程式與深度研究</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="hb-table">
+          <thead>
+            <tr>
+              <th>模型名稱（下拉選單）</th>
+              <th>核心特色</th>
+              <th>教學與行政推薦用途</th>
+              <th>反應定位</th>
+            </tr>
+          </thead>
+          <tbody id="model-table-body">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <div class="split-1-1">
+        <div class="inset">
+          <h3>對話品質黃金習慣：不同主題請開「新對話」</h3>
+          <p style="margin-top: var(--space-xs);">
+            上一輪還在討論國文作文評語，下一輪若直接問數學考題，先前的語境會影響 AI 判斷。切換課程或行政任務時，請務必點選開新對話；若不方便打字，也能先使用<strong>語音輸入轉文字</strong>再送出。
+          </p>
+        </div>
+        <div class="inset">
+          <h3>讀圖辨識與 Windows 截圖快捷鍵</h3>
+          <p style="margin-top: var(--space-xs);">
+            對話框支援直接複製貼上截圖（<span class="mono-code">.jpg</span> / <span class="mono-code">.png</span>）或拖拉檔案（PDF、Word、PPT、TXT），單次上限為 <strong>8 個檔案／圖片（50MB 內）</strong>。在 Windows 電腦按 <span class="mono-code">Win + Shift + S</span> 即可呼叫截圖工具框選題目直接貼上解題。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 13 Use Cases & Interactive Prompt Generator -->
+    <section id="sec-scenarios" class="handbook-section">
+      <div class="section-head">
+        <span class="step-badge">3</span>
+        <div class="section-head-text">
+          <span class="section-kicker">教學與行政 13 項核心應用</span>
+          <h2>挑選您的教學或行政任務，一鍵取得建議模型與實戰提示詞</h2>
+        </div>
+      </div>
+
+      <p>
+        平台涵蓋課堂學習單、素養出題、中英文批改、親師溝通、公文公告、學習計畫、網頁教材與批改自動化等 13 項常見校務需求。下方精選 10 個最高頻情境，點選左側項目即可檢視操作入口並複製提示詞範本。
+      </p>
+
+      <div class="btn-row" role="group" aria-label="篩選應用情境分類">
+        <button type="button" class="btn btn--active" id="scen-cat-all" onclick="filterScenarios('all')">全部情境 (10)</button>
+        <button type="button" class="btn btn--secondary" id="scen-cat-teach" onclick="filterScenarios('teach')">課堂備課與評量</button>
+        <button type="button" class="btn btn--secondary" id="scen-cat-admin" onclick="filterScenarios('admin')">行政文書與課表</button>
+        <button type="button" class="btn btn--secondary" id="scen-cat-media" onclick="filterScenarios('media')">語音、簡報與互動教材</button>
+      </div>
+
+      <div class="finder-layout">
+        <div id="scenario-list" class="scenario-list" role="listbox" aria-label="教學與行政情境清單">
+          <!-- Populated by JS -->
+        </div>
+
+        <div id="scenario-detail" class="prompt-detail-panel" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Cloud Agent & Workspace -->
+    <section id="sec-agent" class="handbook-section">
+      <div class="section-head">
+        <span class="step-badge">4</span>
+        <div class="section-head-text">
+          <span class="section-kicker">雲端 Agent 代理及右側工作區</span>
+          <h2>大量作業、音檔字幕與課表檢查：拖進右側「Agent 工作區」效率倍增</h2>
+        </div>
+      </div>
+
+      <p>
+        許多老師會問：「直接把檔案丟進對話框，跟上傳到右側 Agent 工作區有什麼差別？」當您需要處理多個檔案、整個資料夾、影音轉檔或批次產出 Excel／Word／PPT 時，請改用右側如檔案總管般的<strong>Agent 工作區</strong>，它具備雲端運行環境，能讀寫檔案、執行程式並提供預覽、下載或儲存至 Google Drive。
+      </p>
+
+      <!-- Visual Schematic SVG comparing Chat Upload vs Agent Workspace -->
+      <div class="workflow-diagram">
+        <h3 style="margin-bottom: var(--space-xs);">上傳位置判斷圖解：單次問答 vs. 批次自動化</h3>
+        <p class="muted">依據檔案數量與產出需求，選擇正確的上傳區能大幅提升準確度。</p>
+        <div class="workflow-svg-wrap">
+          <svg viewBox="0 0 820 185" width="100%" height="100%" role="img" aria-label="對話框上傳與右側 Agent 工作區比較流程圖" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="8" width="380" height="168" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2"/>
+            <rect x="2" y="8" width="380" height="34" fill="var(--surface-container)"/>
+            <text x="16" y="30" font-size="14" font-weight="700" fill="var(--on-surface)" font-family="Noto Sans TC, sans-serif">A. 左側對話框直接上傳／貼上截圖</text>
+            <text x="16" y="66" font-size="13" font-weight="700" fill="var(--primary)" font-family="Noto Sans TC, sans-serif">上限：單次最多 8 個檔案／圖片（50MB 內）</text>
+            <text x="16" y="92" font-size="13" fill="var(--on-surface)" font-family="Noto Sans TC, sans-serif">• 單張題目截圖解題（Win + Shift + S）</text>
+            <text x="16" y="116" font-size="13" fill="var(--on-surface)" font-family="Noto Sans TC, sans-serif">• 單份 PDF 論文或公文快速摘錄重點</text>
+            <text x="16" y="140" font-size="13" fill="var(--on-surface-variant)" font-family="Noto Sans TC, sans-serif">提醒：一次塞太多檔案會稀釋判斷準確度</text>
+
+            <rect x="418" y="8" width="400" height="168" fill="var(--background)" stroke="var(--primary)" stroke-width="3"/>
+            <rect x="418" y="8" width="400" height="34" fill="var(--primary)"/>
+            <text x="432" y="30" font-size="14" font-weight="700" fill="var(--on-primary)" font-family="Noto Sans TC, sans-serif">B. 右側「Agent 工作區」（雲端執行環境）</text>
+            <text x="432" y="66" font-size="13" font-weight="700" fill="var(--tertiary)" font-family="Noto Sans TC, sans-serif">彈性高：支援拖拉多檔案、多目錄與大型檔案</text>
+            <text x="432" y="92" font-size="13" fill="var(--on-surface)" font-family="Noto Sans TC, sans-serif">• 語音 MP3 生成、音檔轉 .srt 字幕、PDF/Word 互轉</text>
+            <text x="432" y="116" font-size="13" fill="var(--on-surface)" font-family="Noto Sans TC, sans-serif">• 多張作業／發票圖片批次匯總 Excel、跨班課表查衝堂</text>
+            <text x="432" y="140" font-size="13" fill="var(--positive)" font-weight="700" font-family="Noto Sans TC, sans-serif">輸出：支援線上預覽、下載或存至 Google Drive</text>
+          </svg>
+        </div>
+      </div>
+
+      <div>
+        <h3 style="margin-bottom: var(--space-sm);">點選查看 6 種雲端 Agent 自動化流程</h3>
+        <div class="agent-tab-grid" role="tablist" aria-label="Agent 工作區應用流程">
+          <button type="button" class="btn btn--active" role="tab" aria-selected="true" id="agent-tab-0" onclick="selectAgentTask(0)">1. 多語課文 MP3</button>
+          <button type="button" class="btn btn--secondary" role="tab" aria-selected="false" id="agent-tab-1" onclick="selectAgentTask(1)">2. 逐字稿與字幕檔</button>
+          <button type="button" class="btn btn--secondary" role="tab" aria-selected="false" id="agent-tab-2" onclick="selectAgentTask(2)">3. 批次作業與發票</button>
+          <button type="button" class="btn btn--secondary" role="tab" aria-selected="false" id="agent-tab-3" onclick="selectAgentTask(3)">4. 課表時數與衝堂</button>
+          <button type="button" class="btn btn--secondary" role="tab" aria-selected="false" id="agent-tab-4" onclick="selectAgentTask(4)">5. Office 轉檔與合併</button>
+          <button type="button" class="btn btn--secondary" role="tab" aria-selected="false" id="agent-tab-5" onclick="selectAgentTask(5)">6. 工具列與 Gamma 簡報</button>
+        </div>
+
+        <div id="agent-panel" class="agent-panel" style="margin-top: var(--space-md);" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Live Voice, Whiteboard, MindMap & AI Image -->
+    <section id="sec-creative" class="handbook-section">
+      <div class="section-head">
+        <span class="step-badge">5</span>
+        <div class="section-head-text">
+          <span class="section-kicker">互動學習與第 2 課 AI 繪圖實務</span>
+          <h2>語音聊聊、數位白板、心智圖與中文字教材繪圖</h2>
+        </div>
+      </div>
+
+      <div class="card-wrapper">
+        <div class="feature-grid">
+          <!-- Block A: Live Voice -->
+          <article class="feature-block">
+            <span class="status-tag">即時語音互動</span>
+            <h3>語音聊聊（GPT-Live）</h3>
+            <p>
+              點選對話框右側「語音聊聊」鈕即可用講話互動，手機版隨時練習特別熱門。適合語言學習（你講中文、AI 回英文並給建議）、請 AI 旁聽演練，或先上傳 PDF／圖片再開啟聊聊請它口頭講解。
+            </p>
+            <div class="kv-list">
+              <div class="kv-row">
+                <span class="kv-key">操作彈性</span>
+                <span class="kv-val">可邊講邊看字幕，隨時打斷插話或要求切換語言</span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-key">結束並摘要</span>
+                <span class="kv-val">說「不講了 下線了」或「byebye 掛斷了」自動關機並生成摘要</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Block B: MindMap, Web Scrape, Whiteboard -->
+          <article class="feature-block">
+            <span class="status-tag">結構化展示與網頁</span>
+            <h3>心智圖、網頁爬取與數位白板</h3>
+            <p>
+              協助老師將對話整理好的知識結構，快速轉化為課堂可展示、可共編或可匯入教學軟體的格式。
+            </p>
+            <div class="kv-list">
+              <div class="kv-row">
+                <span class="kv-key">AI 心智圖</span>
+                <span class="kv-val">對話產出大綱後按「心智圖 AI MindMap」，可下載 HTML 或 .md 匯入 XMind（app.xmind.com）</span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-key">讀取網頁</span>
+                <span class="kv-val">按「+」爬蟲或輸入 <span class="mono-code"># 網址</span>；遇網站阻擋時直接複製內文更快</span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-key">數位白板</span>
+                <span class="kv-val">將 AI 回覆帶入 <span class="mono-code">whiteboard.buildschool.dev</span> 自由書寫（搭配平板展示更佳）</span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-key">互動網頁教材</span>
+                <span class="kv-val">用 GPT-6.1 / Claude-5.5 思考模型生成 Canvas 預覽，或一鍵產出學習資訊圖表網頁</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- AI Drawing & Image Editor -->
+      <div>
+        <h3 style="margin-bottom: var(--space-sm);">第 2 課：AI 繪圖、區域修圖、GIF 動圖與看圖生音樂</h3>
+        <p>
+          <strong>免切換按鈕即可畫圖：</strong>在任一對話模型（GPT／Gemini／Claude）直接輸入畫圖提示詞，系統預設會調用 <strong>GPT Image</strong> 繪圖；您也可主動指定切換 <strong>Gemini Banana</strong> 風格。
+        </p>
+
+        <div class="table-wrap" style="margin-top: var(--space-md);">
+          <table class="hb-table">
+            <thead>
+              <tr>
+                <th>繪圖模型</th>
+                <th>視覺風格強項</th>
+                <th>中文字與教材圖表表現</th>
+                <th>老師備課建議</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>GPT Image（預設）</strong></td>
+                <td>風格自然寫實，支援自訂比例與 2K／4K 尺寸、可選「高品質」。</td>
+                <td>中文文字辨識與排版準確率最佳，實測優於 Gemini Banana。</td>
+                <td>製作知識解說圖、卡片、中文海報與各科教材圖表的首選。</td>
+              </tr>
+              <tr>
+                <td><strong>Gemini Banana</strong></td>
+                <td>色彩鮮豔、畫風較華麗，偏向動畫插畫質感。</td>
+                <td>適合低文字量或純插畫情境。</td>
+                <td>製作故事繪本插圖、班級活動海報背景或創意視覺故事。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="split-1-1" style="margin-top: var(--space-lg);">
+          <div class="inset">
+            <h3>中文配圖精準秘訣：2K／4K 大畫布 + 高品質</h3>
+            <p style="margin-top: var(--space-xs);">
+              當教材圖片中含有較多中文字（例如流程圖、古詩配圖或科學名詞標註），請點選圖片開啟「圖片編輯工具」，將尺寸選為 <strong>2K 或 4K</strong>（畫布愈大，字型筆畫愈精準）並於生成設定開啟「<strong>高品質</strong>」。
+            </p>
+          </div>
+          <div class="inset">
+            <h3>點選圖片開啟「圖片編輯工具」</h3>
+            <p style="margin-top: var(--space-xs);">
+              支援一鍵<strong>去背</strong>、調整大小與比例、<strong>區域註解精準修圖</strong>、上傳範本<strong>反推提示詞</strong>、<strong>GIF 動畫製作</strong>（可用文字直接生成或由既有圖片逐格微調），以及<strong>看圖生音樂</strong>（將圖像與配樂結合為教學短影音）。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <details class="hb-details">
+        <summary>檢視講師示範之一頁式學習資訊圖表網頁與參考資源位址（純文字索引）</summary>
+        <ul style="margin: 0; padding-left: var(--space-lg);">
+          <li>學習資訊圖表網站範例 1（角度與比例的奧秘：三角函數的奇幻旅程）：<span class="mono-code">reurl.cc/bmdNZM</span></li>
+          <li>學習資訊圖表網站範例 2（台灣在地文化創意產業教學指南）：<span class="mono-code">reurl.cc/0Wmmgb</span></li>
+          <li>教育訓練線上手冊：<span class="mono-code">bit.ly/aigpttrain25</span></li>
+          <li>完整教學影片播放清單：<span class="mono-code">bit.ly/learnallaigpt</span></li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- SECTION 6: Video Index & Persistent Checklist -->
+    <section id="sec-videos" class="handbook-section">
+      <div class="section-head">
+        <span class="step-badge">6</span>
+        <div class="section-head-text">
+          <span class="section-kicker">課程索引與開學前實作進度</span>
+          <h2>建議先看前 5 部教學影片，並完成您的 5 步上手檢核</h2>
+        </div>
+      </div>
+
+      <div class="split-2-1">
+        <!-- Video Index Table -->
+        <div>
+          <div class="btn-row" style="justify-content: space-between; align-items: center; margin-bottom: var(--space-md);">
+            <div>
+              <h3 style="display: inline;">完整 13 部實戰教學影片目錄</h3>
+              <p class="muted" style="margin-top: var(--space-xs);">播放清單位址：<span class="mono-code">bit.ly/learnallaigpt</span></p>
+            </div>
+            <div class="btn-row" role="group" aria-label="篩選教學影片">
+              <button type="button" class="btn btn--active" id="vid-btn-top5" onclick="filterVideos('top5')">新手必看前 5 部</button>
+              <button type="button" class="btn btn--secondary" id="vid-btn-all" onclick="filterVideos('all')">全部 13 部</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="hb-table">
+              <thead>
+                <tr>
+                  <th>序</th>
+                  <th>影片課程主題</th>
+                  <th>片長</th>
+                  <th>建議階段</th>
+                </tr>
+              </thead>
+              <tbody id="video-table-body">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Persistent Teacher Onboarding Checklist -->
+        <aside class="inset inset--primary" aria-labelledby="checklist-heading">
+          <h3 id="checklist-heading">教師 5 步快速上手檢核表</h3>
+          <p class="muted" style="margin-top: var(--space-xs);">
+            勾選紀錄會自動保存，下次開啟本手冊仍可接續查看進度。
+          </p>
+
+          <div style="margin: var(--space-md) 0;">
+            <div style="display: flex; justify-content: space-between; font-size: var(--label-size); font-weight: 700; margin-bottom: var(--space-xs);">
+              <span id="progress-label">目前完成進度：0 / 5 項</span>
+              <span id="progress-pct" class="num-cell">0%</span>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+          </div>
+
+          <ul id="onboarding-checklist" class="checklist-ul">
+            <!-- Populated by JS -->
+          </ul>
+
+          <div class="btn-row" style="margin-top: var(--space-md);">
+            <button type="button" class="btn btn--primary" onclick="downloadQuickCard()">
+              <i data-lucide="download" aria-hidden="true" class="icon-sm"></i>
+              下載個人速查備忘錄 (.txt)
+            </button>
+            <button type="button" class="btn btn--secondary" id="reset-check-btn" onclick="handleResetChecklist(this)">
+              重設檢核進度
+            </button>
+          </div>
+          <p id="checklist-status" class="feedback-inline" style="margin-top: var(--space-sm);" aria-live="polite"></p>
+        </aside>
+      </div>
+    </section>
+
+    <footer class="handbook-footer">
+      <p>
+        <strong>資料與課程來源說明：</strong>本指南內容整理自青杉人才有限公司 Build School（吳典璋先生）編製之《AI 在教學與行政的輔助及應用實例－使用 AI GPT 學校共用版》教育訓練手冊與系列教學播放清單（2026 年版）。校內登入憑證請一律洽詢本校資訊協作教師取得。
+      </p>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const PRIVACY_CASES = [
+      {
+        title: `建議使用：臨時隱藏對話`,
+        body: `發問前先開啟「臨時隱藏對話」。該次紀錄不會出現在左側對話清單，關閉瀏覽器就會自動清除，同帳號其他老師完全看不到。`
+      },
+      {
+        title: `建議使用：私人模式（綁定個人 Google 帳號）`,
+        body: `開啟「私人模式」並登入您個人的 Google 帳號。只有您本人能存取該對話紀錄，而且在校內或家中其他裝置登入也能完整載入。`
+      },
+      {
+        title: `建議使用：學科專屬對話資料夾`,
+        body: `從左側「對話」選單按「+」建立學科資料夾（例如「英文科」、「自然科」），並設定系統提示詞與上傳課綱 PDF，同科老師就能在一致的規範下共同累積題庫與教案。`
+      }
+    ];
+
+    const AI_MODELS = [
+      {
+        name: `GPT-6.1-快捷`,
+        category: `fast`,
+        strength: `速度快且具自動思考能力`,
+        useCase: `日常課堂提問、學習單初稿、行政公告與快速翻譯`,
+        badge: `日常主力`
+      },
+      {
+        name: `GPT-6.1-思考`,
+        category: `logic`,
+        strength: `深入程式與複雜議題研究、上下文較長`,
+        useCase: `教案深度架構、Canvas 互動網頁程式設計與多輪修正`,
+        badge: `深度與程式`
+      },
+      {
+        name: `Gemini-3.8-思考`,
+        category: `fast`,
+        strength: `全平台反應速度最快`,
+        useCase: `大量文章快速摘要、即時資料整理、會議紀錄重點提取`,
+        badge: `極速首選`
+      },
+      {
+        name: `Gemini-4-思考`,
+        category: `logic`,
+        strength: `專精邏輯思考、數學運算或程式推理`,
+        useCase: `數理科出題與解題步驟檢查、複雜課表條件分析`,
+        badge: `數理運算`
+      },
+      {
+        name: `Claude-5.5-快捷`,
+        category: `writing`,
+        strength: `文采自然、有溫度、有人味`,
+        useCase: `家長溝通親師信、學生作文批改評語、故事繪本與活動貼文`,
+        badge: `寫作首選`
+      },
+      {
+        name: `Claude-5.5-深入研究`,
+        category: `logic`,
+        strength: `跨文獻深入研究與進階程式開發`,
+        useCase: `專題報告研究、長篇文本細緻解析、複雜互動教材網頁製作`,
+        badge: `進階研究`
+      }
+    ];
+
+    const SCENARIOS = [
+      {
+        id: `reading-notes`,
+        cat: `teach`,
+        title: `多張學生閱讀心得單／作文批次評語並匯出 Excel`,
+        model: `GPT-6.1-快捷 / Claude-5.5-快捷`,
+        entry: `右側「Agent 工作區」上傳多張拍照圖片 (.png / .jpg)`,
+        prompt: `請讀取工作區的所有 png 圖片（學生閱讀心得單／作業），為每一張撰寫具體鼓勵與改進建議的評語，並將座號、姓名與評語整理成 Excel 檔案讓我下載。`,
+        tip: `多張照片建議拖入右側 Agent 工作區，避免直接在對話框一次塞入超過 8 張圖片導致辨識準確度下降。`
+      },
+      {
+        id: `schedule-check`,
+        cat: `admin`,
+        title: `跨班級 Excel 課表教師時數統計與衝堂檢查`,
+        model: `Gemini-4-思考 / GPT-6.1-思考`,
+        entry: `右側「Agent 工作區」上傳多個年級／班級課表 Excel 檔`,
+        prompt: `請讀取工作區中 7 年級（701～715 班）課表 Excel 檔，列出數學課每位老師的授課時數，並檢查排課是否有衝堂或違反時數規定，以表格完整列出。`,
+        tip: `產出後可於工作區直接預覽或下載核對結果表格。`
+      },
+      {
+        id: `audio-lesson`,
+        cat: `media`,
+        title: `將課文文字或 PDF 轉成多語系教學朗讀 MP3`,
+        model: `雲端 Agent 工作區`,
+        entry: `右側「Agent 工作區」上傳 PDF 課文，或於對話框輸入文字`,
+        prompt: `請將上傳的 PDF 課文文字抓出來，製作為英語朗讀 MP3 語音檔，女聲、中等速度，完成後提供下載。`,
+        tip: `支援中文、英文、日文、韓文、越語、法語、西語等各語系，適合英語聽力測驗與課前預習。`
+      },
+      {
+        id: `parent-comm`,
+        cat: `teach`,
+        title: `撰寫有溫度的親師溝通訊息與班級通知`,
+        model: `Claude-5.5-快捷`,
+        entry: `左側對話框（建議開啟「臨時隱藏對話」保護學生隱私）`,
+        prompt: `請以導師身分，用溫和、同理且具建設性的語氣，撰寫一則給家長的聯絡簿訊息，說明學生近期課堂專注度變化與學校協助方式，並邀請家長共同配合鼓勵（約 180 字）。`,
+        tip: `Claude-5.5 系列文字較自然不生硬；若涉及真實學生資訊，務必開啟「臨時隱藏對話」。`
+      },
+      {
+        id: `literacy-quiz`,
+        cat: `teach`,
+        title: `依課綱或截圖題目設計素養導向評量與詳解`,
+        model: `Gemini-4-思考 / GPT-6.1-思考`,
+        entry: `左側對話框（可用 Win + Shift + S 貼上參考題截圖）`,
+        prompt: `請依據我貼上的教材重點，設計 3 題適合國中八年級的素養導向選擇題，每題需包含生活情境題幹、四個選項、正確答案與逐項誘答解析。`,
+        tip: `若要讓整個學期題風一致，建議先在「專屬科別資料夾」上傳教材並設定系統提示詞。`
+      },
+      {
+        id: `gamma-slides`,
+        cat: `media`,
+        title: `從備課大綱一鍵生成 Gamma 圖文簡報並匯出 PPT`,
+        model: `GPT-6.1-快捷 + 工具列 Gamma 簡報按鈕`,
+        entry: `先在對話框生成簡報大綱，再按回覆下方「Gamma 簡報：一鍵美化生成」`,
+        prompt: `請為高一公民課「媒體識讀與假訊息查證」規劃一份 10 頁的課堂簡報大綱，每頁須包含標題、3 個關鍵要點與建議搭配的圖表或案例方向。`,
+        tip: `按下「AI 簡報：一鍵美化生成」約等待 90 秒（依頁數而定），即可下載成 PowerPoint 或至 Gamma 免費版續編。`
+      },
+      {
+        id: `invoice-excel`,
+        cat: `admin`,
+        title: `社團與活動發票／單據拍照自動建檔成 Excel`,
+        model: `雲端 Agent 工作區`,
+        entry: `右側「Agent 工作區」拖入多張發票或收據圖檔`,
+        prompt: `請讀取工作區的所有發票與單據圖檔，擷取日期、品項摘要、發票號碼與總金額，最後彙整成一份 Excel 報表讓我下載。`,
+        tip: `拍照時保持發票文字清晰對焦，Agent 可一次批次掃描整個資料夾。`
+      },
+      {
+        id: `video-srt`,
+        cat: `media`,
+        title: `研習錄影／教學影片自動轉錄逐字稿與 .srt 字幕`,
+        model: `雲端 Agent 工作區`,
+        entry: `右側「Agent 工作區」上傳 .mp3 或 .mp4 影音檔`,
+        prompt: `請將工作區上傳的音檔轉為繁體中文逐字稿，並另外生成一份時間軸對齊的 .srt 字幕檔供下載。`,
+        tip: `亦適用於校內會議錄音轉文字記錄，支援 .srt 與 .vtt 兩種常見字幕格式。`
+      },
+      {
+        id: `official-doc`,
+        cat: `admin`,
+        title: `校內公文、活動公告文案與貼文潤飾`,
+        model: `Claude-5.5-快捷 / GPT-6.1-快捷`,
+        entry: `左側對話框，完成後可直接按工具列「下載 Word」`,
+        prompt: `請幫我將以下校內活動資訊改寫為兩段式內容：第一段為正式校內公告（含主旨、時間地點、報名方式與承辦人欄位），第二段為適合家長群組閱讀的親切提醒短文。`,
+        tip: `AI 回覆後，可直接點選回覆下方工具列的「下載 Word」鈕立即排版輸出。`
+      },
+      {
+        id: `interactive-web`,
+        cat: `media`,
+        title: `製作可預覽與下載的互動式教學網頁（Canvas）`,
+        model: `GPT-6.1-思考 / Claude-5.5-深入研究`,
+        entry: `左側對話框（生成 HTML/JS 後會自動開啟右側預覽區）`,
+        prompt: `請使用單一 HTML 與 JavaScript 製作一個課堂抽籤與分組計分小工具，支援匯入班級名單、轉盤抽人與各組加減分，並在右側預覽區展示。`,
+        tip: `可持續透過對話修改功能與配色，定案後下載成 .html 檔存於隨身碟即可離線使用。`
+      }
+    ];
+
+    const AGENT_TASKS = [
+      {
+        title: `多語系課文朗讀 MP3 生成`,
+        input: `對話框直接輸入文字，或將課文 PDF 上傳至右側 Agent 工作區`,
+        process: `指示語系（中、英、日、韓、越、法、西）、男女聲別與語速（如中等速度）`,
+        output: `生成 .mp3 語音檔，可於工作區試聽預覽、下載或存至 Google Drive`
+      },
+      {
+        title: `音檔／影片轉逐字稿與字幕檔`,
+        input: `拖拉 .mp3 錄音檔或 .mp4 教學影片至右側 Agent 工作區`,
+        process: `輸入「將音檔轉為文字及 srt 字幕檔」，適合會議紀錄與課程影片`,
+        output: `產出完整逐字稿文字檔，以及標準 .srt / .vtt 影片字幕檔`
+      },
+      {
+        title: `作業心得單與單據批次整理成 Excel`,
+        input: `一次上傳多張學生作業、作文、閱讀心得單或發票照片至工作區`,
+        process: `Agent 逐張讀取影像內容、撰寫評語或抓出單據欄位並匯總整理`,
+        output: `產出結構化 .xlsx Excel 試算表，一鍵下載即可進行成績登錄或核銷`
+      },
+      {
+        title: `多班級課表時數統計與衝堂檢查`,
+        input: `同時上傳多個年級／班級課表 Excel 檔案至 Agent 工作區`,
+        process: `指明需檢核的班級範圍（如 701～715 班）與科目／教師條件`,
+        output: `自動比對各師授課時數並標出衝堂節次，產出檢查對照表`
+      },
+      {
+        title: `Office 文件轉檔與 PDF 合併處理`,
+        input: `上傳 PDF、Word 或 PowerPoint 檔案至 Agent 工作區`,
+        process: `下達「把 PDF 轉為 Word」、「多個 PDF 合併」或「轉成 PNG 圖檔」指令`,
+        output: `於工作區生成轉換完成的文件，支援預覽與直接下載`
+      },
+      {
+        title: `工具列一鍵匯出與 Gamma AI 簡報美化`,
+        input: `在對話框與 AI 來回定案的文字內容或簡報大綱`,
+        process: `點選回覆下方工具列：下載 Word／PPT／Excel、一鍵生成網頁或 Gamma 簡報（約 90 秒）`,
+        output: `獲得排版好的 Office 文件、一頁式網頁教材，或可匯出 PPT 的圖文簡報`
+      }
+    ];
+
+    const TRAINING_VIDEOS = [
+      { idx: 1, title: `雲端代理 Agent（語音轉字幕、Office 與 PDF 轉檔、批次整理與程式開發）`, dur: `12:12`, top5: true },
+      { idx: 2, title: `私人模式（共用帳號時仍保有隱私）及資料夾與提示詞庫`, dur: `04:57`, top5: true },
+      { idx: 3, title: `AI 繪圖在教學上的應用：圖片編輯器及音樂生成`, dur: `11:41`, top5: true },
+      { idx: 4, title: `Agent 工作區及 Office 檔案製作轉檔（Word／PDF／PowerPoint）與 Gamma AI 簡報`, dur: `04:35`, top5: true },
+      { idx: 5, title: `互動式語音及聊聊：語音學習與即時翻譯互動聊天`, dur: `07:20`, top5: true },
+      { idx: 6, title: `進階應用：結合圖片及音樂生成的影音製作`, dur: `05:38`, top5: false },
+      { idx: 7, title: `Gamma AI 簡報與資訊圖表製作整合應用`, dur: `06:39`, top5: false },
+      { idx: 8, title: `對話管理功能：資料夾及臨時隱藏對話（共用帳號保留隱私）`, dur: `04:35`, top5: false },
+      { idx: 9, title: `繪圖效果更佳的 GPT-Image-2 代繪圖、生成短影片與 AI 心智圖`, dur: `08:36`, top5: false },
+      { idx: 10, title: `OpenAI GPT／Google Gemini／Claude 全面開放 + Gamma 簡報 + Banana Pro 中文繪圖`, dur: `05:57`, top5: false },
+      { idx: 11, title: `AI 模型 API 服務（可適用於本地安裝 AI 工具或 Agent 代理）`, dur: `10:40`, top5: false },
+      { idx: 12, title: `實用 GPTs－AI Agent 設計進階應用`, dur: `14:09`, top5: false },
+      { idx: 13, title: `全功能「AI 藝術創作 AI Art Creative」：多功能圖像模型修圖與編輯`, dur: `18:53`, top5: false }
+    ];
+
+    const CHECKLIST_ITEMS = [
+      {
+        id: `step_cred`,
+        title: `1. 向資訊協作教師取得校內登入網址與帳號密碼`,
+        desc: `確認登入方式，並遵守「不外流、不公開分享憑證」的共用額度守則。`
+      },
+      {
+        id: `step_privacy`,
+        title: `2. 實測開啟「私人模式」或「臨時隱藏對話」`,
+        desc: `確認在共用帳號下，個人的敏感評語或備課記錄不會出現在公開對話清單。`
+      },
+      {
+        id: `step_folder`,
+        title: `3. 建立個人或學科專屬「對話資料夾」`,
+        desc: `從左側「+」新增資料夾，並嘗試設定一組專屬「系統提示詞」或上傳教材 PDF。`
+      },
+      {
+        id: `step_model`,
+        title: `4. 依任務切換不同模型完成一次備課或文書`,
+        desc: `例如用 Claude-5.5-快捷寫親師聯絡文，或用 Gemini-4-思考驗算數理題目。`
+      },
+      {
+        id: `step_agent`,
+        title: `5. 將檔案拖入右側「Agent 工作區」練習自動化輸出`,
+        desc: `嘗試轉出一份 Word／PPT、語音朗讀 MP3，或用「Gamma 簡報：一鍵美化生成」。`
+      }
+    ];
+
+    let currentScenarioCat = `all`;
+    let selectedScenarioId = `reading-notes`;
+    let currentVideoFilter = `top5`;
+    let checkedSteps = {};
+
+    /* Privacy Case Selector */
+    function selectPrivacyCase(idx) {
+      for (let i = 0; i < 3; i++) {
+        const btn = document.getElementById(`priv-btn-${i}`);
+        if (btn) btn.setAttribute(`aria-pressed`, i === idx ? `true` : `false`);
+      }
+      const box = document.getElementById(`privacy-advice`);
+      const item = PRIVACY_CASES[idx];
+      if (box && item) {
+        box.innerHTML = `<strong style="display: block; color: var(--primary);">${item.title}</strong><p style="margin-top: var(--space-xs); font-size: 0.9375rem;">${item.body}</p>`;
+      }
+    }
+
+    /* Model Filter */
+    function filterModels(cat) {
+      const ids = [`all`, `fast`, `writing`, `logic`];
+      ids.forEach(function(id) {
+        const btn = document.getElementById(`mod-filter-${id}`);
+        if (btn) {
+          btn.className = id === cat ? `btn btn--active` : `btn btn--secondary`;
+        }
+      });
+      const tbody = document.getElementById(`model-table-body`);
+      if (!tbody) return;
+      const rows = AI_MODELS.filter(function(m) {
+        return cat === `all` || m.category === cat;
+      });
+      tbody.innerHTML = rows.map(function(m) {
+        return `<tr>
+          <td><strong>${m.name}</strong></td>
+          <td>${m.strength}</td>
+          <td>${m.useCase}</td>
+          <td><span class="status-tag status-tag--neutral">${m.badge}</span></td>
+        </tr>`;
+      }).join(``);
+    }
+
+    /* Scenario & Prompt Finder */
+    function filterScenarios(cat) {
+      currentScenarioCat = cat;
+      const cats = [`all`, `teach`, `admin`, `media`];
+      cats.forEach(function(c) {
+        const btn = document.getElementById(`scen-cat-${c}`);
+        if (btn) btn.className = c === cat ? `btn btn--active` : `btn btn--secondary`;
+      });
+      const filtered = SCENARIOS.filter(function(s) {
+        return cat === `all` || s.cat === cat;
+      });
+      if (filtered.length > 0 && !filtered.some(function(s) { return s.id === selectedScenarioId; })) {
+        selectedScenarioId = filtered[0].id;
+      }
+      renderScenarioList(filtered);
+      renderScenarioDetail();
+    }
+
+    function renderScenarioList(list) {
+      const container = document.getElementById(`scenario-list`);
+      if (!container) return;
+      container.innerHTML = list.map(function(s) {
+        const isSel = s.id === selectedScenarioId;
+        return `<button type="button" class="scenario-item" role="option" aria-selected="${isSel ? `true` : `false`}" onclick="selectScenario('${s.id}')">
+          <span class="scenario-item-title">${s.title}</span>
+          <span class="scenario-item-meta">建議模型：${s.model}</span>
+        </button>`;
+      }).join(``);
+    }
+
+    function selectScenario(id) {
+      selectedScenarioId = id;
+      const filtered = SCENARIOS.filter(function(s) {
+        return currentScenarioCat === `all` || s.cat === currentScenarioCat;
+      });
+      renderScenarioList(filtered);
+      renderScenarioDetail();
+    }
+
+    function renderScenarioDetail() {
+      const panel = document.getElementById(`scenario-detail`);
+      if (!panel) return;
+      const s = SCENARIOS.find(function(item) { return item.id === selectedScenarioId; }) || SCENARIOS[0];
+      panel.innerHTML = `
+        <div>
+          <span class="status-tag">實戰操作與提示詞</span>
+          <h3 style="margin-top: var(--space-sm);">${s.title}</h3>
+        </div>
+        <div class="kv-list">
+          <div class="kv-row">
+            <span class="kv-key">推薦模型</span>
+            <span class="kv-val">${s.model}</span>
+          </div>
+          <div class="kv-row">
+            <span class="kv-key">操作入口</span>
+            <span class="kv-val">${s.entry}</span>
+          </div>
+        </div>
+        <div>
+          <label for="prompt-preview-area" style="display: block; font-weight: 700; font-size: var(--label-size); margin-bottom: var(--space-xs);">可直接編輯修改或複製的提示詞範本</label>
+          <textarea id="prompt-preview-area" class="prompt-box" rows="5">${s.prompt}</textarea>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn--primary" onclick="copyScenarioPrompt()">
+            <i data-lucide="copy" aria-hidden="true" class="icon-sm"></i>
+            複製提示詞
+          </button>
+          <span id="copy-feedback" class="feedback-inline" aria-live="polite"></span>
+        </div>
+        <div class="inset inset--plain">
+          <strong>實務小叮嚀：</strong>${s.tip}
+        </div>
+      `;
+      if (typeof lucide !== `undefined`) lucide.createIcons();
+    }
+
+    function copyScenarioPrompt() {
+      const textarea = document.getElementById(`prompt-preview-area`);
+      const s = SCENARIOS.find(function(item) { return item.id === selectedScenarioId; });
+      const fb = document.getElementById(`copy-feedback`);
+      const textToCopy = textarea ? textarea.value : (s ? s.prompt : ``);
+      if (!textToCopy || !fb) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(textToCopy).then(function() {
+          fb.textContent = `已複製到剪貼簿，可直接貼上使用。`;
+        }).catch(function() {
+          fb.textContent = `請手動選取上方文字按 Ctrl+C 複製。`;
+        });
+      } else {
+        fb.textContent = `請手動選取上方文字按 Ctrl+C 複製。`;
+      }
+    }
+
+    /* Agent Task Switcher */
+    function selectAgentTask(idx) {
+      for (let i = 0; i < AGENT_TASKS.length; i++) {
+        const tab = document.getElementById(`agent-tab-${i}`);
+        if (tab) {
+          const active = i === idx;
+          tab.className = active ? `btn btn--active` : `btn btn--secondary`;
+          tab.setAttribute(`aria-selected`, active ? `true` : `false`);
+        }
+      }
+      const panel = document.getElementById(`agent-panel`);
+      const t = AGENT_TASKS[idx];
+      if (!panel || !t) return;
+      panel.innerHTML = `
+        <div>
+          <span class="agent-stage-label">步驟 1 · 上傳或輸入</span>
+          <strong>${t.title}</strong>
+          <p style="margin-top: var(--space-xs); font-size: 0.9375rem;">${t.input}</p>
+        </div>
+        <div>
+          <span class="agent-stage-label">步驟 2 · 下達指令</span>
+          <p style="margin-top: var(--space-xs); font-size: 0.9375rem;">${t.process}</p>
+        </div>
+        <div>
+          <span class="agent-stage-label">步驟 3 · 工作區成果</span>
+          <p style="margin-top: var(--space-xs); font-size: 0.9375rem;">${t.output}</p>
+        </div>
+      `;
+    }
+
+    /* Training Video Filter */
+    function filterVideos(mode) {
+      currentVideoFilter = mode;
+      const bTop = document.getElementById(`vid-btn-top5`);
+      const bAll = document.getElementById(`vid-btn-all`);
+      if (bTop) bTop.className = mode === `top5` ? `btn btn--active` : `btn btn--secondary`;
+      if (bAll) bAll.className = mode === `all` ? `btn btn--active` : `btn btn--secondary`;
+
+      const tbody = document.getElementById(`video-table-body`);
+      if (!tbody) return;
+      const list = TRAINING_VIDEOS.filter(function(v) {
+        return mode === `all` || v.top5;
+      });
+      tbody.innerHTML = list.map(function(v) {
+        const tag = v.top5
+          ? `<span class="status-tag">首次必看</span>`
+          : `<span class="status-tag status-tag--neutral">進階應用</span>`;
+        return `<tr>
+          <td class="num-cell"><strong>${String(v.idx).padStart(2, `0`)}</strong></td>
+          <td>${v.title}</td>
+          <td class="num-cell">${v.dur}</td>
+          <td>${tag}</td>
+        </tr>`;
+      }).join(``);
+    }
+
+    /* Checklist & Persistence via notebookAppApi */
+    function renderChecklist() {
+      const ul = document.getElementById(`onboarding-checklist`);
+      if (!ul) return;
+      ul.innerHTML = CHECKLIST_ITEMS.map(function(item) {
+        const isChecked = Boolean(checkedSteps[item.id]);
+        return `<li class="checklist-li">
+          <label class="check-label">
+            <input type="checkbox" class="check-input" ${isChecked ? `checked` : ``} onchange="toggleCheckStep('${item.id}', this.checked)">
+            <span class="check-text">
+              <span class="check-title">${item.title}</span>
+              <span class="check-desc">${item.desc}</span>
+            </span>
+          </label>
+        </li>`;
+      }).join(``);
+      updateProgressUI();
+    }
+
+    function updateProgressUI() {
+      const total = CHECKLIST_ITEMS.length;
+      const done = CHECKLIST_ITEMS.filter(function(i) { return Boolean(checkedSteps[i.id]); }).length;
+      const pct = Math.round((done / total) * 100);
+      const lbl = document.getElementById(`progress-label`);
+      const pctEl = document.getElementById(`progress-pct`);
+      const fill = document.getElementById(`progress-fill`);
+      if (lbl) lbl.textContent = `目前完成進度：${done} / ${total} 項`;
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (fill) fill.style.width = `${pct}%`;
+    }
+
+    async function toggleCheckStep(id, isChecked) {
+      checkedSteps[id] = isChecked;
+      updateProgressUI();
+      const statusEl = document.getElementById(`checklist-status`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        await window.notebookAppApi.setAppState({ checkedSteps: checkedSteps });
+      }
+      if (statusEl) statusEl.textContent = `進度已自動保存。`;
+    }
+
+    async function handleResetChecklist(btn) {
+      const statusEl = document.getElementById(`checklist-status`);
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `請再點一次確認重設`;
+        if (statusEl) statusEl.textContent = `提醒：再點一次按鈕將清除勾選紀錄。`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `重設檢核進度`;
+      checkedSteps = {};
+      renderChecklist();
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        await window.notebookAppApi.setAppState({ checkedSteps: checkedSteps });
+      }
+      if (statusEl) statusEl.textContent = `已重設所有上手檢核項目。`;
+    }
+
+    function downloadQuickCard() {
+      const lines = [
+        `=== AI GPT 學校共用版：教師個人速查備忘錄 ===`,
+        ``,
+        `[登入與帳密資訊]`,
+        `平台登入網址：請洽資訊協作教師取得`,
+        `學校共用帳號：請洽資訊協作教師取得`,
+        `學校共用密碼：請洽資訊協作教師取得`,
+        `※ 請妥善保管，切勿外流以免消耗全校共用額度。`,
+        ``,
+        `[多人共用隱私三招]`,
+        `1. 私人模式：綁定個人 Google 帳號，跨裝置保存個人對話。`,
+        `2. 臨時隱藏對話：關閉瀏覽器即清除，不留左側紀錄。`,
+        `3. 專屬資料夾：左側「+」建立科別／姓名資料夾，可設定系統提示詞與上傳教材。`,
+        ``,
+        `[六大模型速選]`,
+        `- GPT-6.1-快捷：日常快速問答、學習單、公告草稿`,
+        `- GPT-6.1-思考：深入研究、Canvas 互動網頁程式`,
+        `- Gemini-3.8-思考：速度最快、大量文字摘要`,
+        `- Gemini-4-思考：數學運算、程式邏輯、課表檢查`,
+        `- Claude-5.5-快捷：文采自然有人味、家長溝通與作文評語`,
+        `- Claude-5.5-深入研究：深度研究與進階程式`,
+        ``,
+        `[學習資源（純文字網址）]`,
+        `- 教育訓練線上手冊：bit.ly/aigpttrain25`,
+        `- 13 部教學影片清單（新手必看前 5 部）：bit.ly/learnallaigpt`,
+        `- 數位白板：whiteboard.buildschool.dev`,
+        `- XMind 線上版：app.xmind.com`,
+        ``,
+        `[個人上手進度]`,
+        CHECKLIST_ITEMS.map(function(i) {
+          return `${checkedSteps[i.id] ? `[已完成]` : `[待完成]`} ${i.title}`;
+        }).join(`\n`)
+      ];
+      const textContent = lines.join(`\n`);
+      const statusEl = document.getElementById(`checklist-status`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: textContent,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `AI-GPT學校共用版_教師速查備忘錄.txt`
+        });
+        if (statusEl) statusEl.textContent = `已下載教師速查備忘錄 (.txt)。`;
+      } else {
+        const blob = new Blob([textContent], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `AI-GPT學校共用版_教師速查備忘錄.txt`;
+        a.click();
+        URL.revokeObjectURL(url);
+        if (statusEl) statusEl.textContent = `已下載教師速查備忘錄 (.txt)。`;
+      }
+    }
+
+    /* App Initialization */
+    async function initApp() {
+      filterModels(`all`);
+      filterScenarios(`all`);
+      selectAgentTask(0);
+      filterVideos(`top5`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && saved.checkedSteps && typeof saved.checkedSteps === `object`) {
+            checkedSteps = saved.checkedSteps;
+          }
+        } catch (err) {
+          checkedSteps = {};
+        }
+      }
+
+      renderChecklist();
+      if (typeof lucide !== `undefined`) lucide.createIcons();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
