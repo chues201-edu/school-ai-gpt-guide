@@ -1,0 +1,555 @@
+
+                        <!DOCTYPE html>
+                        <html lang="en">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+							<style>
+								body {
+									background-color: white; /* Ensure the iframe has a white background */
+								}
+
+								
+							</style>
+                        </head>
+                        <body>
+                            <!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>教師 AI 應用配對挑戰</title>
+
+  <style>
+    :root {
+      --black: #181818;
+      --gold: #d4af37;
+      --white: #ffffff;
+      --cream: #fffaf0;
+      --mint: #dff5eb;
+      --pink: #ffe6ed;
+      --blue: #e7f1ff;
+      --shadow: 0 5px 16px rgba(24, 24, 24, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px 12px 48px;
+      background: linear-gradient(145deg, #fffaf0, #f0f8ff);
+      color: var(--black);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.6;
+    }
+
+    main {
+      width: min(100%, 1050px);
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 8px 0;
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+    }
+
+    .subtitle {
+      margin: 0;
+      color: #4c4c4c;
+    }
+
+    .panel {
+      background: var(--white);
+      border: 2px solid #f1e3ad;
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .instructions {
+      margin: 0 0 14px;
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .stat {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--cream);
+      font-weight: bold;
+    }
+
+    .action {
+      min-height: 46px;
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 20px;
+      background: var(--black);
+      color: var(--white);
+      font: inherit;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .action:hover {
+      background: #49402a;
+    }
+
+    button:focus-visible {
+      outline: 4px solid #2979c8;
+      outline-offset: 3px;
+    }
+
+    #feedback {
+      min-height: 3em;
+      margin: 14px 0 0;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--blue);
+      font-weight: bold;
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .column {
+      min-width: 0;
+    }
+
+    .column h2 {
+      margin: 0 0 10px;
+      text-align: center;
+      font-size: 1.1rem;
+    }
+
+    .cards {
+      display: grid;
+      gap: 10px;
+    }
+
+    .card {
+      width: 100%;
+      min-height: 72px;
+      padding: 12px;
+      border: 2px solid #e4d7aa;
+      border-radius: 16px;
+      background: var(--white);
+      color: var(--black);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s, background 0.15s;
+    }
+
+    .card:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+    }
+
+    .card.selected {
+      border-color: #946900;
+      background: #fff2bf;
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.25);
+    }
+
+    .card.matched {
+      border-color: #5ba77f;
+      background: var(--mint);
+      color: #174e31;
+      opacity: 1;
+      cursor: default;
+    }
+
+    .card.wrong {
+      border-color: #cf7187;
+      background: var(--pink);
+    }
+
+    .animate-correct {
+      animation: correct-pop 0.5s ease;
+    }
+
+    .animate-complete {
+      animation: complete-celebration 0.8s ease-in-out 3;
+    }
+
+    @keyframes correct-pop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.06) rotate(-1deg); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes complete-celebration {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .completion {
+      display: none;
+      margin-top: 18px;
+      padding: 20px;
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      background: #fff5d2;
+      text-align: center;
+    }
+
+    .completion.visible {
+      display: block;
+    }
+
+    .completion h2 {
+      margin: 0 0 8px;
+    }
+
+    .note {
+      margin-top: 18px;
+      font-size: 0.92rem;
+      color: #555;
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 12px 8px 36px;
+      }
+
+      .panel {
+        padding: 14px;
+      }
+
+      .board {
+        gap: 8px;
+      }
+
+      .card {
+        min-height: 88px;
+        padding: 9px;
+        font-size: 0.91rem;
+        overflow-wrap: anywhere;
+      }
+
+      .column h2 {
+        font-size: 1rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <header>
+      <div aria-hidden="true">✨ 📚 ✨</div>
+      <h1>教師 AI 應用配對挑戰</h1>
+      <p class="subtitle">把教學情境與合適的操作方式連起來！</p>
+    </header>
+
+    <section class="panel" aria-label="遊戲說明與進度">
+      <p class="instructions">
+        🎯 先在左欄選一個「需求」，再在右欄選一個「操作」；
+        也可以先選右欄。每配對成功一次，就獲得一顆星星！
+      </p>
+
+      <div class="stats">
+        <span class="stat" id="progress">進度：0 / 8 組</span>
+        <span class="stat" id="score">星星：0 ⭐</span>
+        <span class="stat" id="attempts">嘗試：0 次</span>
+        <button class="action" id="restart" type="button">🔄 重新開始</button>
+      </div>
+
+      <p id="feedback" role="status" aria-live="polite">
+        準備好了嗎？請選擇第一張卡片！😊
+      </p>
+    </section>
+
+    <section class="panel" aria-label="配對遊戲">
+      <div class="board">
+        <div class="column">
+          <h2>💡 教師的需求</h2>
+          <div class="cards" id="needs"></div>
+        </div>
+
+        <div class="column">
+          <h2>🛠️ 合適的操作</h2>
+          <div class="cards" id="actions"></div>
+        </div>
+      </div>
+
+      <div
+        class="completion"
+        id="completion"
+        role="status"
+        aria-live="polite"
+      >
+        <h2>🎉 配對任務完成！</h2>
+        <p id="completionText"></p>
+        <p>✨ 您已複習教師使用 AI 平台的實用操作！</p>
+      </div>
+
+      <p class="note">
+        🔒 小提醒：處理學生資料時，仍應遵守學校規範，
+        避免輸入不必要的個人或敏感資訊。
+      </p>
+    </section>
+  </main>
+
+  <script>
+    "use strict";
+
+    // 每組資料包含一個教師需求、一個對應操作及一段補充說明。
+    const pairs = [
+      {
+        id: "private",
+        need: "想長期保存個人對話，並在不同電腦接續使用。",
+        action: "🔐 綁定個人 Google 帳號，使用私人模式。",
+        tip: "私人模式適合保存個人對話；仍應留意資料保護規範。"
+      },
+      {
+        id: "temporary",
+        need: "只需處理一次臨時查詢，不想保留這次對話紀錄。",
+        action: "🫥 開啟臨時隱藏對話。",
+        tip: "依手冊說明，關閉瀏覽器分頁後，臨時對話紀錄會清除。"
+      },
+      {
+        id: "folder",
+        need: "想和同科老師有系統地整理與累積教材。",
+        action: "📁 建立學科專屬對話資料夾。",
+        tip: "資料夾可用來整理對話，方便依科目或用途歸檔。"
+      },
+      {
+        id: "new-chat",
+        need: "剛討論完作文評語，接下來要處理數學考題。",
+        action: "💬 開啟新對話，避免不同任務的語境混雜。",
+        tip: "切換主題時另開對話，有助於讓任務脈絡更清楚。"
+      },
+      {
+        id: "workspace",
+        need: "想批次處理多個檔案，或進行影音轉檔。",
+        action: "🗂️ 將檔案上傳至 Agent 工作區。",
+        tip: "手冊建議多檔案或批次自動化任務使用 Agent 工作區。"
+      },
+      {
+        id: "voice",
+        need: "想透過口語互動練習，並讓 AI 給予回饋。",
+        action: "🎙️ 使用「語音聊聊」功能。",
+        tip: "語音聊聊可用於口說練習或口頭互動。"
+      },
+      {
+        id: "mindmap",
+        need: "想把整理好的課程大綱轉成知識結構圖。",
+        action: "🧠 使用心智圖功能。",
+        tip: "可先整理大綱，再使用心智圖功能呈現架構。"
+      },
+      {
+        id: "credentials",
+        need: "想取得學校共用版的登入網址與帳號密碼。",
+        action: "🏫 向校內資訊協作教師詢問，妥善保管憑證。",
+        tip: "共用帳號及密碼不應轉傳至校外群組或公開網頁。"
+      }
+    ];
+
+    const needsEl = document.getElementById("needs");
+    const actionsEl = document.getElementById("actions");
+    const feedbackEl = document.getElementById("feedback");
+    const progressEl = document.getElementById("progress");
+    const scoreEl = document.getElementById("score");
+    const attemptsEl = document.getElementById("attempts");
+    const completionEl = document.getElementById("completion");
+    const completionTextEl = document.getElementById("completionText");
+    const restartEl = document.getElementById("restart");
+
+    // 狀態只存在記憶體中，不使用 localStorage 或 sessionStorage。
+    let selected = { need: null, action: null };
+    let matchedCount = 0;
+    let attempts = 0;
+    let locked = false;
+    let mismatchTimer = null;
+
+    // Fisher-Yates 洗牌：左右兩欄各自隨機排列。
+    function shuffle(items) {
+      const result = [...items];
+
+      for (let i = result.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [result[i], result[j]] = [result[j], result[i]];
+      }
+
+      return result;
+    }
+
+    function updateStats() {
+      progressEl.textContent = `進度：${matchedCount} / ${pairs.length} 組`;
+      scoreEl.textContent = `星星：${matchedCount} ⭐`;
+      attemptsEl.textContent = `嘗試：${attempts} 次`;
+    }
+
+    function createCard(pair, side) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "card";
+      button.textContent = side === "need" ? pair.need : pair.action;
+      button.setAttribute("aria-pressed", "false");
+
+      button.addEventListener("click", () => {
+        selectCard(button, pair, side);
+      });
+
+      return button;
+    }
+
+    function renderBoard() {
+      needsEl.replaceChildren();
+      actionsEl.replaceChildren();
+
+      shuffle(pairs).forEach((pair) => {
+        needsEl.appendChild(createCard(pair, "need"));
+      });
+
+      shuffle(pairs).forEach((pair) => {
+        actionsEl.appendChild(createCard(pair, "action"));
+      });
+    }
+
+    function clearSelection(side) {
+      const item = selected[side];
+
+      if (item) {
+        item.button.classList.remove("selected");
+        item.button.setAttribute("aria-pressed", "false");
+      }
+
+      selected[side] = null;
+    }
+
+    function selectCard(button, pair, side) {
+      if (locked || button.disabled) return;
+
+      // 再點一次已選卡片可取消；選同欄其他卡片則切換選項。
+      if (selected[side] && selected[side].button === button) {
+        clearSelection(side);
+        feedbackEl.textContent = "已取消選取，請再選一張卡片。😊";
+        return;
+      }
+
+      clearSelection(side);
+      selected[side] = { button, pair };
+      button.classList.add("selected");
+      button.setAttribute("aria-pressed", "true");
+
+      if (!selected.need || !selected.action) {
+        feedbackEl.textContent = side === "need"
+          ? "已選擇需求，請到右欄挑選對應操作。👉"
+          : "已選擇操作，請到左欄挑選對應需求。👈";
+        return;
+      }
+
+      attempts++;
+      updateStats();
+
+      const needCard = selected.need;
+      const actionCard = selected.action;
+
+      if (needCard.pair.id === actionCard.pair.id) {
+        handleCorrect(needCard, actionCard);
+      } else {
+        handleMismatch(needCard, actionCard);
+      }
+    }
+
+    function handleCorrect(needCard, actionCard) {
+      matchedCount++;
+
+      [needCard.button, actionCard.button].forEach((button) => {
+        button.classList.remove("selected");
+        button.classList.add("matched", "animate-correct");
+        button.setAttribute("aria-pressed", "false");
+        button.disabled = true;
+      });
+
+      selected = { need: null, action: null };
+      feedbackEl.textContent = `完全正確！🌟 ${needCard.pair.tip}`;
+      updateStats();
+
+      if (matchedCount === pairs.length) {
+        completionTextEl.textContent =
+          `共完成 ${pairs.length} 組配對，獲得 ${matchedCount} 顆星星，嘗試 ${attempts} 次。`;
+        completionEl.classList.add("visible", "animate-complete");
+        feedbackEl.textContent = "太棒了！所有配對都完成了！🎊";
+      }
+    }
+
+    function handleMismatch(needCard, actionCard) {
+      locked = true;
+      needCard.button.classList.add("wrong");
+      actionCard.button.classList.add("wrong");
+      feedbackEl.textContent = "差一點點，再仔細看看需求與操作的關係！💡";
+
+      mismatchTimer = window.setTimeout(() => {
+        [needCard.button, actionCard.button].forEach((button) => {
+          button.classList.remove("selected", "wrong");
+          button.setAttribute("aria-pressed", "false");
+        });
+
+        selected = { need: null, action: null };
+        locked = false;
+        mismatchTimer = null;
+        feedbackEl.textContent = "再試一次，您一定可以！💪";
+      }, 1200);
+    }
+
+    function startGame() {
+      // 重新開始時取消尚未完成的錯誤提示計時。
+      if (mismatchTimer !== null) {
+        window.clearTimeout(mismatchTimer);
+        mismatchTimer = null;
+      }
+
+      selected = { need: null, action: null };
+      matchedCount = 0;
+      attempts = 0;
+      locked = false;
+
+      completionEl.classList.remove("visible", "animate-complete");
+      completionTextEl.textContent = "";
+      feedbackEl.textContent = "準備好了嗎？請選擇第一張卡片！😊";
+
+      renderBoard();
+      updateStats();
+    }
+
+    restartEl.addEventListener("click", startGame);
+    startGame();
+  </script>
+</body>
+</html>
+
+							<script>
+                            	
+							</script>
+                        </body>
+                        </html>
+                    

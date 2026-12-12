@@ -1,0 +1,610 @@
+
+                        <!DOCTYPE html>
+                        <html lang="en">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+							<style>
+								body {
+									background-color: white; /* Ensure the iframe has a white background */
+								}
+
+								
+							</style>
+                        </head>
+                        <body>
+                            <!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>教師 AI 限時配對挑戰</title>
+
+  <style>
+    :root {
+      --black: #181818;
+      --gold: #d4af37;
+      --white: #fff;
+      --mint: #dff5eb;
+      --pink: #ffe6ed;
+      --blue: #e7f1ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 20px 12px 48px;
+      background: linear-gradient(145deg, #fffaf0, #f0f8ff);
+      color: var(--black);
+      font-family: "Microsoft JhengHei", sans-serif;
+      line-height: 1.5;
+    }
+
+    main {
+      max-width: 1050px;
+      margin: auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 8px 0;
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+    }
+
+    .panel {
+      margin-bottom: 18px;
+      padding: 20px;
+      border: 2px solid #f1e3ad;
+      border-radius: 22px;
+      background: var(--white);
+      box-shadow: 0 5px 16px rgba(24, 24, 24, .12);
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .stat {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #fffaf0;
+      font-weight: bold;
+    }
+
+    .timer {
+      background: var(--blue);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer.warning {
+      background: var(--pink);
+      color: #9b1732;
+    }
+
+    .action {
+      min-height: 46px;
+      padding: 10px 20px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--black);
+      color: var(--white);
+      font: inherit;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .action:hover { background: #49402a; }
+
+    button:focus-visible {
+      outline: 4px solid #2979c8;
+      outline-offset: 3px;
+    }
+
+    #feedback {
+      min-height: 3em;
+      margin: 14px 0 0;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--blue);
+      font-weight: bold;
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .column { min-width: 0; }
+
+    .column h2 {
+      margin: 0 0 10px;
+      text-align: center;
+      font-size: 1.1rem;
+    }
+
+    .cards {
+      display: grid;
+      gap: 10px;
+    }
+
+    .card {
+      width: 100%;
+      min-height: 72px;
+      padding: 12px;
+      border: 2px solid #e4d7aa;
+      border-radius: 16px;
+      background: white;
+      color: var(--black);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, .06);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: transform .15s, border-color .15s, background .15s;
+    }
+
+    .card:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+    }
+
+    .card.selected {
+      border-color: #946900;
+      background: #fff2bf;
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, .25);
+    }
+
+    .card.matched {
+      border-color: #5ba77f;
+      background: var(--mint);
+      color: #174e31;
+    }
+
+    .card.wrong {
+      border-color: #cf7187;
+      background: var(--pink);
+    }
+
+    .card:disabled { cursor: default; }
+
+    .animate-correct { animation: correct-pop .5s ease; }
+    .animate-complete { animation: celebrate .8s ease-in-out 3; }
+
+    @keyframes correct-pop {
+      0%, 100% { transform: scale(1); }
+      40% { transform: scale(1.06) rotate(-1deg); }
+    }
+
+    @keyframes celebrate {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .result {
+      display: none;
+      margin-top: 18px;
+      padding: 20px;
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      background: #fff5d2;
+      text-align: center;
+    }
+
+    .result.visible { display: block; }
+    .result h2 { margin: 0 0 8px; }
+
+    .note {
+      margin-top: 18px;
+      color: #555;
+      font-size: .92rem;
+    }
+
+    @media (max-width: 520px) {
+      body { padding: 12px 8px 36px; }
+      .panel { padding: 14px; }
+      .board { gap: 8px; }
+
+      .card {
+        min-height: 88px;
+        padding: 9px;
+        font-size: .91rem;
+        overflow-wrap: anywhere;
+      }
+
+      .column h2 { font-size: 1rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<main>
+  <header>
+    <div aria-hidden="true">✨ ⏱️ 📚 ✨</div>
+    <h1>教師 AI 限時配對挑戰</h1>
+    <p>在時間內，把教師需求與合適操作配成一組！</p>
+  </header>
+
+  <section class="panel" aria-label="遊戲說明與進度">
+    <p>
+      🎯 按下「開始挑戰」後倒數計時。從左右兩欄各選一張卡片，
+      在 120 秒內完成全部配對即可過關！
+    </p>
+
+    <div class="stats">
+      <span class="stat timer" id="timer">⏱️ 剩餘：02:00</span>
+      <span class="stat" id="progress">進度：0 / 8 組</span>
+      <span class="stat" id="score">星星：0 ⭐</span>
+      <span class="stat" id="attempts">嘗試：0 次</span>
+      <button class="action" id="start" type="button">▶️ 開始挑戰</button>
+    </div>
+
+    <p id="feedback" role="status" aria-live="polite">
+      準備好了嗎？按下「開始挑戰」就出發！😊
+    </p>
+  </section>
+
+  <section class="panel" aria-label="配對遊戲">
+    <div class="board">
+      <div class="column">
+        <h2>💡 教師的需求</h2>
+        <div class="cards" id="needs"></div>
+      </div>
+
+      <div class="column">
+        <h2>🛠️ 合適的操作</h2>
+        <div class="cards" id="actions"></div>
+      </div>
+    </div>
+
+    <div class="result" id="result" role="status" aria-live="polite">
+      <h2 id="resultTitle"></h2>
+      <p id="resultText"></p>
+      <p>按上方按鈕可以重新挑戰！💪</p>
+    </div>
+
+    <p class="note">
+      🔒 處理學生資料時，請遵守學校規範，
+      避免輸入不必要的個人或敏感資訊。
+    </p>
+  </section>
+</main>
+
+<script>
+"use strict";
+
+// 延用上一版的配對內容。
+const pairs = [
+  {
+    id: "private",
+    need: "想長期保存個人對話，並在不同電腦接續使用。",
+    action: "🔐 綁定個人 Google 帳號，使用私人模式。",
+    tip: "私人模式適合保存個人對話；仍應留意資料保護規範。"
+  },
+  {
+    id: "temporary",
+    need: "只需處理一次臨時查詢，不想保留這次對話紀錄。",
+    action: "🫥 開啟臨時隱藏對話。",
+    tip: "依手冊說明，關閉瀏覽器分頁後，臨時對話紀錄會清除。"
+  },
+  {
+    id: "folder",
+    need: "想和同科老師有系統地整理與累積教材。",
+    action: "📁 建立學科專屬對話資料夾。",
+    tip: "資料夾可用來整理對話，方便依科目或用途歸檔。"
+  },
+  {
+    id: "new-chat",
+    need: "剛討論完作文評語，接下來要處理數學考題。",
+    action: "💬 開啟新對話，避免不同任務的語境混雜。",
+    tip: "切換主題時另開對話，有助於讓任務脈絡更清楚。"
+  },
+  {
+    id: "workspace",
+    need: "想批次處理多個檔案，或進行影音轉檔。",
+    action: "🗂️ 將檔案上傳至 Agent 工作區。",
+    tip: "手冊建議多檔案或批次自動化任務使用 Agent 工作區。"
+  },
+  {
+    id: "voice",
+    need: "想透過口語互動練習，並讓 AI 給予回饋。",
+    action: "🎙️ 使用「語音聊聊」功能。",
+    tip: "語音聊聊可用於口說練習或口頭互動。"
+  },
+  {
+    id: "mindmap",
+    need: "想把整理好的課程大綱轉成知識結構圖。",
+    action: "🧠 使用心智圖功能。",
+    tip: "可先整理大綱，再使用心智圖功能呈現架構。"
+  },
+  {
+    id: "credentials",
+    need: "想取得學校共用版的登入網址與帳號密碼。",
+    action: "🏫 向校內資訊協作教師詢問，妥善保管憑證。",
+    tip: "共用帳號及密碼不應轉傳至校外群組或公開網頁。"
+  }
+];
+
+// 如要調整挑戰時間，修改這個數字即可，單位為秒。
+const TIME_LIMIT = 120;
+
+const needsEl = document.getElementById("needs");
+const actionsEl = document.getElementById("actions");
+const feedbackEl = document.getElementById("feedback");
+const timerEl = document.getElementById("timer");
+const progressEl = document.getElementById("progress");
+const scoreEl = document.getElementById("score");
+const attemptsEl = document.getElementById("attempts");
+const startEl = document.getElementById("start");
+const resultEl = document.getElementById("result");
+const resultTitleEl = document.getElementById("resultTitle");
+const resultTextEl = document.getElementById("resultText");
+
+// 所有狀態僅存於記憶體，不使用瀏覽器儲存空間。
+let selected = { need: null, action: null };
+let matchedCount = 0;
+let attempts = 0;
+let running = false;
+let locked = false;
+let deadline = 0;
+let timerInterval = null;
+let mismatchTimer = null;
+
+function shuffle(items) {
+  const result = [...items];
+
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+
+  return result;
+}
+
+function formatTime(seconds) {
+  const minutes = Math.floor(seconds / 60);
+  const remainder = seconds % 60;
+  return `${String(minutes).padStart(2, "0")}:${String(remainder).padStart(2, "0")}`;
+}
+
+function updateStats() {
+  progressEl.textContent = `進度：${matchedCount} / ${pairs.length} 組`;
+  scoreEl.textContent = `星星：${matchedCount} ⭐`;
+  attemptsEl.textContent = `嘗試：${attempts} 次`;
+}
+
+function showTime(seconds) {
+  timerEl.textContent = `⏱️ 剩餘：${formatTime(seconds)}`;
+  timerEl.classList.toggle("warning", seconds <= 20);
+}
+
+function createCard(pair, side) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "card";
+  button.textContent = side === "need" ? pair.need : pair.action;
+  button.setAttribute("aria-pressed", "false");
+  button.disabled = !running;
+
+  button.addEventListener("click", () => {
+    selectCard(button, pair, side);
+  });
+
+  return button;
+}
+
+function renderBoard() {
+  needsEl.replaceChildren();
+  actionsEl.replaceChildren();
+
+  shuffle(pairs).forEach(pair => {
+    needsEl.appendChild(createCard(pair, "need"));
+  });
+
+  shuffle(pairs).forEach(pair => {
+    actionsEl.appendChild(createCard(pair, "action"));
+  });
+}
+
+function clearSelection(side) {
+  const item = selected[side];
+
+  if (item) {
+    item.button.classList.remove("selected");
+    item.button.setAttribute("aria-pressed", "false");
+  }
+
+  selected[side] = null;
+}
+
+function stopTimers() {
+  if (timerInterval !== null) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+
+  if (mismatchTimer !== null) {
+    clearTimeout(mismatchTimer);
+    mismatchTimer = null;
+  }
+}
+
+// 使用實際截止時間計算，避免分頁切換造成倒數不準。
+function updateTimer() {
+  if (!running) return false;
+
+  const secondsLeft = Math.max(
+    0,
+    Math.ceil((deadline - Date.now()) / 1000)
+  );
+
+  showTime(secondsLeft);
+
+  if (secondsLeft === 0) {
+    endGame(false);
+    return false;
+  }
+
+  return true;
+}
+
+function selectCard(button, pair, side) {
+  if (!running || locked || button.disabled || !updateTimer()) return;
+
+  if (selected[side] && selected[side].button === button) {
+    clearSelection(side);
+    feedbackEl.textContent = "已取消選取，請再選一張卡片。😊";
+    return;
+  }
+
+  clearSelection(side);
+  selected[side] = { button, pair };
+  button.classList.add("selected");
+  button.setAttribute("aria-pressed", "true");
+
+  if (!selected.need || !selected.action) {
+    feedbackEl.textContent = side === "need"
+      ? "已選擇需求，請到右欄挑選對應操作。👉"
+      : "已選擇操作，請到左欄挑選對應需求。👈";
+    return;
+  }
+
+  attempts++;
+  updateStats();
+
+  const needCard = selected.need;
+  const actionCard = selected.action;
+
+  if (needCard.pair.id === actionCard.pair.id) {
+    handleCorrect(needCard, actionCard);
+  } else {
+    handleMismatch(needCard, actionCard);
+  }
+}
+
+function handleCorrect(needCard, actionCard) {
+  matchedCount++;
+
+  [needCard.button, actionCard.button].forEach(button => {
+    button.classList.remove("selected");
+    button.classList.add("matched", "animate-correct");
+    button.setAttribute("aria-pressed", "false");
+    button.disabled = true;
+  });
+
+  selected = { need: null, action: null };
+  feedbackEl.textContent = `完全正確！🌟 ${needCard.pair.tip}`;
+  updateStats();
+
+  if (matchedCount === pairs.length) {
+    endGame(true);
+  }
+}
+
+function handleMismatch(needCard, actionCard) {
+  locked = true;
+  needCard.button.classList.add("wrong");
+  actionCard.button.classList.add("wrong");
+  feedbackEl.textContent = "差一點點，再看看需求與操作的關係！💡";
+
+  mismatchTimer = setTimeout(() => {
+    [needCard.button, actionCard.button].forEach(button => {
+      button.classList.remove("selected", "wrong");
+      button.setAttribute("aria-pressed", "false");
+    });
+
+    selected = { need: null, action: null };
+    locked = false;
+    mismatchTimer = null;
+
+    if (running) {
+      feedbackEl.textContent = "再試一次，您一定可以！💪";
+    }
+  }, 900);
+}
+
+function endGame(won) {
+  running = false;
+  locked = false;
+  stopTimers();
+
+  // 結束後停用所有卡片，並清除尚未完成的選取樣式。
+  document.querySelectorAll(".card").forEach(button => {
+    button.disabled = true;
+    button.classList.remove("selected", "wrong");
+    button.setAttribute("aria-pressed", "false");
+  });
+
+  selected = { need: null, action: null };
+  resultEl.classList.add("visible");
+
+  if (won) {
+    resultTitleEl.textContent = "🎉 恭喜過關！";
+    resultTextEl.textContent =
+      `您在時間內完成 ${pairs.length} 組配對，共嘗試 ${attempts} 次！`;
+    resultEl.classList.add("animate-complete");
+    feedbackEl.textContent = "太棒了！限時挑戰成功！🎊";
+  } else {
+    showTime(0);
+    resultTitleEl.textContent = "⏰ 時間到囉！";
+    resultTextEl.textContent =
+      `這次完成 ${matchedCount} / ${pairs.length} 組配對，共嘗試 ${attempts} 次。`;
+    feedbackEl.textContent = "做得不錯！再挑戰一次，看看能否完成全部配對。😊";
+  }
+
+  startEl.textContent = "🔄 再挑戰一次";
+}
+
+function startGame() {
+  stopTimers();
+
+  selected = { need: null, action: null };
+  matchedCount = 0;
+  attempts = 0;
+  locked = false;
+  running = true;
+  deadline = Date.now() + TIME_LIMIT * 1000;
+
+  resultEl.classList.remove("visible", "animate-complete");
+  resultTitleEl.textContent = "";
+  resultTextEl.textContent = "";
+  feedbackEl.textContent = "挑戰開始！請選擇第一張卡片。🚀";
+  startEl.textContent = "🔄 重新挑戰";
+
+  renderBoard();
+  updateStats();
+  showTime(TIME_LIMIT);
+  timerInterval = setInterval(updateTimer, 250);
+}
+
+startEl.addEventListener("click", startGame);
+
+// 尚未按下開始時，先顯示不可操作的遊戲版面。
+renderBoard();
+updateStats();
+showTime(TIME_LIMIT);
+</script>
+</body>
+</html>
+
+							<script>
+                            	
+							</script>
+                        </body>
+                        </html>
+                    
